@@ -1,0 +1,9 @@
+Taruh file foto pacar dan foto bersama Anda di folder ini.
+
+Contoh nama file default (bisa diubah di config.js):
+- pacar-1.jpg
+- pacar-2.jpg
+- pacar-3.jpg
+- kita-1.jpg
+- kita-2.jpg
+- kita-3.jpg

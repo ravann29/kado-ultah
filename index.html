@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Kelopak bunga / kilau melayang -->
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <!-- Sampul Surat Pembuka -->
+  <div class="cover-overlay" id="coverOverlay">
+    <div class="cover-card">
+      <div class="wax-seal">💌</div>
+      <p class="cover-tagline" id="coverTagline"></p>
+      <h1 class="cover-title font-serif" id="coverTitle"></h1>
+      <div class="cover-name font-hand" id="coverName"></div>
+      <div class="cover-date" id="coverDate"></div>
+      <button class="btn-primary" id="openGiftBtn" type="button">
+        <span id="coverBtnText">Buka Surat & Kenangan</span>
+        <span>✨</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tombol Musik Latar -->
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Putar atau hentikan musik">
+    <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="musicLabel">Putar Musik</span>
+  </button>
+
+  <!-- Konten Utama -->
+  <main class="main-content">
+    <header class="hero" id="heroSection">
+      <div class="hero-badge" id="heroBadge">🎂 Happy Birthday</div>
+      <h1 class="font-serif">
+        Selamat Ulang Tahun, <span id="heroName">Sayang</span>
+      </h1>
+      <p class="hero-quote" id="heroQuote"></p>
+    </header>
+
+    <!-- Surat Ucapan -->
+    <section class="section" aria-labelledby="letterTitle">
+      <div class="section-header">
+        <p class="section-kicker">Ucapan Spesial</p>
+        <h2 class="section-title font-serif" id="letterTitle"></h2>
+      </div>
+      <article class="letter-card">
+        <div class="letter-body" id="letterBody"></div>
+        <div class="letter-sign font-hand" id="letterSign"></div>
+      </article>
+    </section>
+
+    <!-- Kutipan Pesan WhatsApp -->
+    <section class="section" id="whatsappSection" aria-labelledby="whatsappTitle">
+      <div class="section-header">
+        <p class="section-kicker">Pesan dari Hati</p>
+        <h2 class="section-title font-serif" id="whatsappTitle"></h2>
+      </div>
+      <article class="wa-quote-card">
+        <div class="wa-quote-meta">
+          <span class="wa-quote-badge">💬 Kutipan Pesan WhatsApp</span>
+          <span class="wa-quote-time" id="whatsappDate"></span>
+        </div>
+        <div class="wa-quote-body" id="whatsappBody"></div>
+        <div class="wa-quote-emojis" id="whatsappEmojis"></div>
+      </article>
+    </section>
+
+    <!-- Doa & Harapan -->
+    <section class="section" aria-labelledby="prayersTitle">
+      <div class="section-header">
+        <p class="section-kicker">Doa Terbaik</p>
+        <h2 class="section-title font-serif" id="prayersTitle"></h2>
+      </div>
+      <div class="prayers-grid" id="prayersGrid"></div>
+    </section>
+
+    <!-- Galeri Polaroid -->
+    <section class="section" aria-labelledby="galleryTitle">
+      <div class="section-header">
+        <p class="section-kicker">Galeri Kenangan</p>
+        <h2 class="section-title font-serif" id="galleryTitle">Tentang Kamu & Cerita Kita</h2>
+      </div>
+
+      <div class="gallery-tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="all" role="tab" aria-selected="true">
+          Semua Foto ✨
+        </button>
+        <button class="tab-btn" type="button" data-tab="partner" role="tab" aria-selected="false">
+          Foto Kamu 🌸
+        </button>
+        <button class="tab-btn" type="button" data-tab="together" role="tab" aria-selected="false">
+          Foto Kita 🫶
+        </button>
+      </div>
+
+      <div class="polaroid-grid" id="polaroidGrid"></div>
+    </section>
+
+    <!-- Tiup Lilin & Pesan Rahasia -->
+    <section class="section" aria-labelledby="wishTitle">
+      <div class="wish-box">
+        <p class="section-kicker">Make a Wish</p>
+        <h2 class="section-title font-serif" id="wishTitle"></h2>
+        <p style="color: var(--text-muted); margin-top: 8px;" id="wishInstruction"></p>
+
+        <div class="cake-stage" aria-hidden="true">
+          <span class="flame" id="candleFlame">🕯️</span>
+          <span>🎂</span>
+        </div>
+        <br />
+        <button class="btn-primary" id="blowCandleBtn" type="button">
+          Tiup Lilinnya 🌬️✨
+        </button>
+
+        <div class="secret-note" id="secretNote"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Dibuat penuh cinta untuk <strong id="footerPartner"></strong> • <span id="footerDate"></span></p>
+    </footer>
+  </main>
+
+  <!-- Modal Lightbox Foto -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup foto">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p class="polaroid-caption font-hand" id="lightboxCaption"></p>
+      <p class="polaroid-date" id="lightboxDate"></p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.GIFT_CONFIG || GIFT_CONFIG;
+
+      // Isi teks personalisasi
+      document.title = `Selamat Ulang Tahun, ${cfg.partnerName} 🎂`;
+      document.getElementById("coverTagline").textContent = cfg.coverTagline;
+      document.getElementById("coverTitle").textContent = cfg.coverTitle;
+      document.getElementById("coverName").textContent = cfg.partnerName;
+      document.getElementById("coverDate").textContent = cfg.birthdayAge
+        ? `${cfg.birthdayDate} • Ulang Tahun ${cfg.birthdayAge}`
+        : cfg.birthdayDate;
+      document.getElementById("coverBtnText").textContent = cfg.coverButtonText;
+
+      document.getElementById("heroBadge").textContent = cfg.birthdayAge
+        ? `🎂 Happy ${cfg.birthdayAge} Birthday • ${cfg.birthdayDate}`
+        : `🎂 Happy Birthday • ${cfg.birthdayDate}`;
+      document.getElementById("heroName").textContent = cfg.partnerName;
+      document.getElementById("heroQuote").textContent = `“${cfg.openingQuote}”`;
+
+      document.getElementById("letterTitle").textContent = cfg.letterTitle;
+      const letterBody = document.getElementById("letterBody");
+      cfg.letterParagraphs.forEach((p) => {
+        const el = document.createElement("p");
+        el.textContent = p;
+        letterBody.appendChild(el);
+      });
+      document.getElementById("letterSign").textContent = `— ${cfg.senderName}`;
+
+      if (cfg.whatsappMessage && cfg.whatsappMessage.length) {
+        document.getElementById("whatsappTitle").textContent = cfg.whatsappTitle || "Pesan Manis Untukmu";
+        document.getElementById("whatsappDate").textContent = cfg.birthdayDate;
+        const waBody = document.getElementById("whatsappBody");
+        cfg.whatsappMessage.forEach((p) => {
+          const el = document.createElement("p");
+          el.textContent = p;
+          waBody.appendChild(el);
+        });
+        document.getElementById("whatsappEmojis").textContent = cfg.whatsappEmojis || "";
+      } else {
+        document.getElementById("whatsappSection").style.display = "none";
+      }
+
+      document.getElementById("prayersTitle").textContent = cfg.prayersTitle;
+      const prayersGrid = document.getElementById("prayersGrid");
+      cfg.prayers.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "prayer-card";
+        card.innerHTML = `
+          <div class="prayer-icon">${item.icon}</div>
+          <h3>${item.title}</h3>
+          <p>${item.text}</p>
+        `;
+        prayersGrid.appendChild(card);
+      });
+
+      document.getElementById("wishTitle").textContent = cfg.wishTitle;
+      document.getElementById("wishInstruction").textContent = cfg.wishInstruction;
+      document.getElementById("secretNote").textContent = cfg.secretNote;
+      document.getElementById("footerPartner").textContent = cfg.partnerName;
+      document.getElementById("footerDate").textContent = cfg.birthdayDate;
+
+      // Kelopak melayang
+      const petalsLayer = document.getElementById("petalsLayer");
+      const symbols = ["🌸", "💗", "✨", "🤍", "🌷"];
+      for (let i = 0; i < 18; i++) {
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        petal.textContent = symbols[i % symbols.length];
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.animationDuration = `${8 + Math.random() * 9}s`;
+        petal.style.animationDelay = `${Math.random() * 6}s`;
+        petal.style.fontSize = `${12 + Math.random() * 10}px`;
+        petalsLayer.appendChild(petal);
+      }
+
+      // Galeri Polaroid
+      const polaroidGrid = document.getElementById("polaroidGrid");
+      const allPhotos = [
+        ...cfg.partnerPhotos.map((p) => ({ ...p, category: "partner", badge: "🌸" })),
+        ...cfg.togetherPhotos.map((p) => ({ ...p, category: "together", badge: "🫶" }))
+      ];
+
+      function renderGallery(filter) {
+        polaroidGrid.innerHTML = "";
+        const items = filter === "all" ? allPhotos : allPhotos.filter((p) => p.category === filter);
+
+        items.forEach((photo, idx) => {
+          const card = document.createElement("div");
+          card.className = "polaroid polaroid-animate";
+          card.style.animationDelay = `${idx * 65}ms`;
+
+          const frame = document.createElement("div");
+          frame.className = "polaroid-frame";
+
+          const img = document.createElement("img");
+          img.src = photo.src;
+          img.alt = photo.caption;
+          img.loading = "lazy";
+
+          img.onerror = function () {
+            frame.innerHTML = `
+              <div class="polaroid-placeholder">
+                <span class="emoji">${photo.badge}</span>
+                <strong>Foto Belum Diisi</strong>
+                <span>Taruh file: <code>${photo.src}</code></span>
+              </div>
+            `;
+            card.dataset.hasImage = "false";
+          };
+
+          img.onload = function () {
+            card.dataset.hasImage = "true";
+          };
+
+          frame.appendChild(img);
+          card.appendChild(frame);
+
+          const cap = document.createElement("p");
+          cap.className = "polaroid-caption font-hand";
+          cap.textContent = photo.caption;
+          card.appendChild(cap);
+
+          const dt = document.createElement("p");
+          dt.className = "polaroid-date";
+          dt.textContent = photo.date;
+          card.appendChild(dt);
+
+          card.addEventListener("click", () => {
+            if (card.dataset.hasImage === "true") {
+              openLightbox(photo);
+            }
+          });
+
+          polaroidGrid.appendChild(card);
+        });
+      }
+
+      renderGallery("all");
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          renderGallery(btn.dataset.tab);
+        });
+      });
+
+      // Lightbox
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      const lightboxDate = document.getElementById("lightboxDate");
+
+      function openLightbox(photo) {
+        lightboxImg.src = photo.src;
+        lightboxImg.alt = photo.caption;
+        lightboxCaption.textContent = photo.caption;
+        lightboxDate.textContent = photo.date;
+        lightbox.classList.add("open");
+      }
+
+      document.getElementById("lightboxClose").addEventListener("click", () => {
+        lightbox.classList.remove("open");
+      });
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) lightbox.classList.remove("open");
+      });
+
+      // Musik lembut (Web Audio API Music Box - Happy Birthday)
+      let audioCtx = null;
+      let isPlaying = false;
+      let melodyTimer = null;
+
+      const notes = [
+        [261.63, 0.35], [261.63, 0.25], [293.66, 0.55], [261.63, 0.55], [349.23, 0.55], [329.63, 1.0],
+        [261.63, 0.35], [261.63, 0.25], [293.66, 0.55], [261.63, 0.55], [392.00, 0.55], [349.23, 1.0],
+        [261.63, 0.35], [261.63, 0.25], [523.25, 0.55], [440.00, 0.55], [349.23, 0.55], [329.63, 0.55], [293.66, 0.9],
+        [466.16, 0.35], [466.16, 0.25], [440.00, 0.55], [349.23, 0.55], [392.00, 0.55], [349.23, 1.1]
+      ];
+
+      function playNote(freq, duration) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      }
+
+      let noteIndex = 0;
+      function scheduleNextNote() {
+        if (!isPlaying) return;
+        const [freq, dur] = notes[noteIndex];
+        playNote(freq, dur);
+        noteIndex = (noteIndex + 1) % notes.length;
+        melodyTimer = setTimeout(scheduleNextNote, dur * 1000);
+      }
+
+      const musicToggle = document.getElementById("musicToggle");
+      const musicLabel = document.getElementById("musicLabel");
+
+      function startMusic() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        if (!isPlaying) {
+          isPlaying = true;
+          musicToggle.classList.add("is-playing");
+          musicLabel.textContent = "Musik Aktif";
+          scheduleNextNote();
+        }
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        clearTimeout(melodyTimer);
+        musicToggle.classList.remove("is-playing");
+        musicLabel.textContent = "Putar Musik";
+      }
+
+      musicToggle.addEventListener("click", () => {
+        if (isPlaying) stopMusic();
+        else startMusic();
+      });
+
+      // Buka sampul surat
+      document.getElementById("openGiftBtn").addEventListener("click", () => {
+        document.getElementById("coverOverlay").classList.add("is-hidden");
+        document.getElementById("heroSection").classList.add("is-entered");
+        startMusic();
+      });
+
+      // Animasi muncul saat scroll
+      const sections = document.querySelectorAll(".section");
+      sections.forEach((sec) => sec.classList.add("reveal"));
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      } else {
+        sections.forEach((sec) => sec.classList.add("is-visible"));
+      }
+
+      // Tiup lilin & confetti
+      const blowBtn = document.getElementById("blowCandleBtn");
+      const flame = document.getElementById("candleFlame");
+      const secretNote = document.getElementById("secretNote");
+
+      blowBtn.addEventListener("click", () => {
+        flame.classList.add("blown");
+        secretNote.classList.add("visible");
+        blowBtn.textContent = "Harapan Terkirim! 💗";
+        blowBtn.disabled = true;
+        blowBtn.style.opacity = "0.85";
+
+        for (let i = 0; i < 24; i++) {
+          const burst = document.createElement("span");
+          burst.className = "petal";
+          burst.textContent = ["✨", "🎉", "💗", "🌸"][i % 4];
+          burst.style.left = `${20 + Math.random() * 60}%`;
+          burst.style.animationDuration = `${3 + Math.random() * 3}s`;
+          burst.style.fontSize = `${16 + Math.random() * 12}px`;
+          petalsLayer.appendChild(burst);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

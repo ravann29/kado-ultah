@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kartu Ucapan QR Code — Siap Cetak & Bagikan 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #fdf4f6;
+      --pink-accent: #d96b88;
+      --pink-deep: #a94462;
+      --text-dark: #432c33;
+      --text-muted: #7d626a;
+      --border-soft: #f0d7df;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-dark);
+      padding: 28px 18px 60px;
+    }
+
+    .font-serif {
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    .font-hand {
+      font-family: "Caveat", cursive, sans-serif;
+    }
+
+    .studio-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Panel Kontrol */
+    .controls {
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(169, 68, 98, 0.08);
+    }
+
+    .controls h1 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      color: var(--pink-deep);
+    }
+
+    .controls p.sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      background: #fffcfd;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .btn-row {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.93rem;
+      letter-spacing: 0.015em;
+      text-decoration: none;
+      transition:
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.24s ease,
+        border-color 0.24s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #df7290 0%, var(--pink-deep) 100%);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 10px 22px rgba(169, 68, 98, 0.26);
+    }
+
+    .btn-primary:hover {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 14px 28px rgba(169, 68, 98, 0.34);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--pink-deep);
+      border-color: var(--border-soft);
+      box-shadow: 0 4px 12px rgba(67, 44, 51, 0.05);
+    }
+
+    .btn-secondary:hover {
+      background: #fff6f8;
+      border-color: var(--pink-accent);
+      box-shadow: 0 8px 18px rgba(169, 68, 98, 0.12);
+    }
+
+    /* Area Preview Kartu */
+    .preview-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .preview-hint {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Style 1: Kartu Ucapan Keepsake */
+    .gift-card {
+      width: 100%;
+      max-width: 540px;
+      background: linear-gradient(155deg, #fffaf8 0%, #fff2f6 100%);
+      border: 2px solid #eed0d9;
+      border-radius: 26px;
+      padding: 34px 30px;
+      box-shadow: 0 20px 48px rgba(169, 68, 98, 0.14);
+      position: relative;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .gift-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1.5px dashed rgba(217, 107, 136, 0.35);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .card-seal {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e5839d, #b84b6a);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 8px 18px rgba(184, 75, 106, 0.28);
+    }
+
+    .card-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pink-deep);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 2rem;
+      line-height: 1.2;
+      color: var(--text-dark);
+    }
+
+    .card-recipient {
+      font-size: 2.3rem;
+      color: var(--pink-deep);
+      margin: 4px 0 12px;
+    }
+
+    .card-message {
+      max-width: 400px;
+      margin: 0 auto 22px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .qr-box-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      background: #fff;
+      padding: 16px 18px 14px;
+      border-radius: 18px;
+      border: 1.5px solid #efd5de;
+      box-shadow: 0 10px 24px rgba(67, 44, 51, 0.08);
+      color: var(--text-dark);
+      position: relative;
+      z-index: 2;
+    }
+
+    .qr-container {
+      width: 156px;
+      height: 156px;
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-cta {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+
+    .card-footer {
+      margin-top: 20px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Style 2: Ticket / Boarding Pass Cinta */
+    .ticket-card {
+      display: none;
+      width: 100%;
+      max-width: 620px;
+      background: #fff;
+      border: 2px solid #eccfd8;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 48px rgba(169, 68, 98, 0.14);
+      grid-template-columns: 1fr 205px;
+    }
+
+    .ticket-main {
+      padding: 26px 26px 24px;
+      background: linear-gradient(145deg, #fffaf8 0%, #fff2f6 100%);
+      border-right: 2px dashed #e6bcc9;
+      position: relative;
+    }
+
+    .ticket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pink-deep);
+      margin-bottom: 14px;
+    }
+
+    .ticket-title {
+      font-size: 1.7rem;
+      line-height: 1.2;
+      color: var(--text-dark);
+    }
+
+    .ticket-name {
+      font-size: 2.1rem;
+      color: var(--pink-deep);
+      margin-bottom: 10px;
+    }
+
+    .ticket-msg {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .ticket-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      border-top: 1px solid #efd6de;
+      padding-top: 12px;
+    }
+
+    .ticket-stub {
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #fff;
+    }
+
+    .ticket-stub .qr-container {
+      width: 138px;
+      height: 138px;
+    }
+
+    .ticket-stub a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    .ticket-card.is-active {
+      display: grid;
+    }
+
+    @media (max-width: 860px) {
+      .studio-wrap {
+        grid-template-columns: 1fr;
+      }
+      .ticket-card.is-active {
+        grid-template-columns: 1fr;
+      }
+      .ticket-main {
+        border-right: none;
+        border-bottom: 2px dashed #e6bcc9;
+      }
+    }
+
+    /* Mode Cetak / Save as PDF */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .controls,
+      .preview-hint {
+        display: none !important;
+      }
+      .studio-wrap {
+        display: block;
+      }
+      .preview-stage {
+        margin-top: 16mm;
+      }
+      .gift-card,
+      .ticket-card {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-wrap">
+    <!-- Panel Pengaturan Kartu -->
+    <aside class="controls">
+      <h1 class="font-serif">Kartu Ucapan QR Code 💌</h1>
+      <p class="sub">
+        Sesuaikan teks & link website kado ulang tahunmu, lalu cetak sebagai kartu fisik, simpan jadi PDF (link bisa diklik!), atau screenshot untuk dikirim.
+      </p>
+
+      <div class="field">
+        <label for="cardStyle">Model Kartu</label>
+        <select id="cardStyle">
+          <option value="keepsake">Kartu Ucapan Romantis (Keepsake)</option>
+          <option value="ticket">Tiket Spesial / Boarding Pass Cinta</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="qrUrl">Link Website Kado (Tujuan QR Code)</label>
+        <input type="url" id="qrUrl" placeholder="https://..." />
+      </div>
+
+      <div class="field">
+        <label for="inputRecipient">Nama Panggilan Pacar</label>
+        <input type="text" id="inputRecipient" />
+      </div>
+
+      <div class="field">
+        <label for="inputTitle">Judul Kartu</label>
+        <input type="text" id="inputTitle" value="Selamat Ulang Tahun," />
+      </div>
+
+      <div class="field">
+        <label for="inputMsg">Pesan Singkat di Kartu</label>
+        <textarea id="inputMsg">Ada ucapan, doa-doa terbaik, dan galeri foto kenangan kita yang sudah aku siapkan khusus buat kamu. Scan QR atau klik kotaknya ya!</textarea>
+      </div>
+
+      <div class="field">
+        <label for="inputSender">Dari & Tanggal</label>
+        <input type="text" id="inputSender" />
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" type="button" onclick="window.print()">
+          🖨️ Cetak Kartu / Simpan PDF
+        </button>
+        <a class="btn btn-secondary" href="index.html" target="_blank">
+          ✨ Buka Preview Website Kado
+        </a>
+      </div>
+    </aside>
+
+    <!-- Preview Kartu -->
+    <main class="preview-stage">
+      <p class="preview-hint">
+        Tips: Jika disimpan sebagai PDF lewat menu Print (“Save as PDF”), QR Code tetap bisa di-scan kamera HP <strong>dan</strong> kotaknya juga bisa diklik langsung!
+      </p>
+
+      <!-- Model 1: Keepsake Card -->
+      <section class="gift-card" id="keepsakeCard">
+        <div class="card-seal">💌</div>
+        <p class="card-kicker">Special Birthday Keepsake</p>
+        <h2 class="card-title font-serif" id="previewTitle">Selamat Ulang Tahun,</h2>
+        <div class="card-recipient font-hand" id="previewRecipient">Sayang</div>
+        <p class="card-message" id="previewMsg"></p>
+
+        <a class="qr-box-link" id="keepsakeLink" href="#" target="_blank" rel="noopener">
+          <div class="qr-container" id="qrKeepsake"></div>
+          <span class="qr-cta">Scan QR atau Klik di Sini ✨</span>
+        </a>
+
+        <p class="card-footer" id="previewFooter"></p>
+      </section>
+
+      <!-- Model 2: Ticket Card -->
+      <section class="ticket-card" id="ticketCard">
+        <div class="ticket-main">
+          <div class="ticket-header">
+            <span>🌸 Birthday Pass</span>
+            <span>No. 2212-LOVE</span>
+          </div>
+          <h2 class="ticket-title font-serif" id="ticketTitle">Selamat Ulang Tahun,</h2>
+          <div class="ticket-name font-hand" id="ticketRecipient">Sayang</div>
+          <p class="ticket-msg" id="ticketMsg"></p>
+          <div class="ticket-meta">
+            <span><strong>Tujuan:</strong> Ruang Kenangan Kita</span>
+            <span id="ticketSender"></span>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <a id="ticketLink" href="#" target="_blank" rel="noopener">
+            <div class="qr-container" id="qrTicket"></div>
+            <p class="qr-cta">Scan / Klik Tiket ✨</p>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.GIFT_CONFIG || GIFT_CONFIG;
+
+      const cardStyle = document.getElementById("cardStyle");
+      const qrUrl = document.getElementById("qrUrl");
+      const inputRecipient = document.getElementById("inputRecipient");
+      const inputTitle = document.getElementById("inputTitle");
+      const inputMsg = document.getElementById("inputMsg");
+      const inputSender = document.getElementById("inputSender");
+
+      // Default dari config.js
+      qrUrl.value = cfg.websiteUrl || window.location.href.replace("kartu-qr.html", "index.html");
+      inputRecipient.value = cfg.partnerName;
+      inputSender.value = `${cfg.senderName} • ${cfg.birthdayDate}`;
+
+      const keepsakeCard = document.getElementById("keepsakeCard");
+      const ticketCard = document.getElementById("ticketCard");
+
+      function renderQR(containerId, url, size) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = "";
+        if (typeof QRCode === "undefined") {
+          el.innerHTML = "<small style='color:#a94462'>Aktifkan internet untuk generate QR Code</small>";
+          return;
+        }
+        new QRCode(el, {
+          text: url || "https://example.com",
+          width: size,
+          height: size,
+          colorDark: "#432c33",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+
+      function updateCard() {
+        const url = qrUrl.value.trim() || "index.html";
+        const title = inputTitle.value;
+        const recipient = inputRecipient.value;
+        const msg = inputMsg.value;
+        const sender = inputSender.value;
+
+        document.getElementById("previewTitle").textContent = title;
+        document.getElementById("previewRecipient").textContent = recipient;
+        document.getElementById("previewMsg").textContent = msg;
+        document.getElementById("previewFooter").textContent = sender;
+        document.getElementById("keepsakeLink").href = url;
+
+        document.getElementById("ticketTitle").textContent = title;
+        document.getElementById("ticketRecipient").textContent = recipient;
+        document.getElementById("ticketMsg").textContent = msg;
+        document.getElementById("ticketSender").textContent = sender;
+        document.getElementById("ticketLink").href = url;
+
+        renderQR("qrKeepsake", url, 152);
+        renderQR("qrTicket", url, 134);
+      }
+
+      cardStyle.addEventListener("change", () => {
+        if (cardStyle.value === "ticket") {
+          keepsakeCard.classList.add("is-hidden");
+          ticketCard.classList.add("is-active");
+        } else {
+          keepsakeCard.classList.remove("is-hidden");
+          ticketCard.classList.remove("is-active");
+        }
+      });
+
+      [qrUrl, inputRecipient, inputTitle, inputMsg, inputSender].forEach((el) => {
+        el.addEventListener("input", updateCard);
+      });
+
+      updateCard();
+    })();
+  </script>
+</body>
+</html>
